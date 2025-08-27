@@ -1,0 +1,107 @@
+body {
+    background-color: #f0f2f5;
+    color: #1c1e21;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+body.dark-mode {
+    background-color: #121212;
+    color: #f0f2f5;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.link {
+    display: block;
+    background-color: #ffffff;
+    color: #333;
+    padding: 15px;
+    margin: 15px auto;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    max-width: 400px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.link:hover {
+    transform: scale(1.05);
+}
+
+
+body.dark-mode .link {
+    background-color: #1e1e1e;
+    color: #f0f2f5;
+}
+
+#theme-toggle {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* 1. Animação de Fade-In (Surgimento Suave) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px); /* Começa 20px para baixo */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); /* Termina na posição original */
+  }
+}
+
+/* 2. Estado inicial dos elementos que serão animados */
+.avatar, .link {
+  opacity: 0; /* Começam invisíveis */
+  animation-fill-mode: forwards; /* Mantém o estado final da animação */
+}
+
+/* 3. Aplica a animação quando a classe .visible for adicionada */
+.avatar.visible {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.link.visible {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* 4. Atraso para cada link aparecer em sequência */
+/* O seletor :nth-of-type(n) seleciona o enésimo link da lista */
+
+.link.visible:nth-of-type(1) {
+  animation-delay: 0.2s; /* Primeiro link */
+}
+
+.link.visible:nth-of-type(2) {
+  animation-delay: 0.4s; /* Segundo link */
+}
+
+.link.visible:nth-of-type(3) {
+  animation-delay: 0.6s; /* Terceiro link */
+}
+
+.link.visible:nth-of-type(4) {
+  animation-delay: 0.8s; /* Quarto link (e assim por diante) */
+}
